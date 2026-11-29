@@ -44,14 +44,15 @@ pipeline/     importable code — the source of truth
   directory.py  road ownership and the officials directory
   access.py     M2 access to essentials: grid, hospital layers, excess metres
 tests/        unit tests, including regressions for every shipped bug
-notebooks/    thin wrappers that import pipeline/ and display results
+tools/        build and check scripts for the site and the data
+functions/    the small server functions behind the site
 web/          front end
 data/         provenance records and small fixtures only, never large extracts
 ```
 
-Notebooks are a presentation format. They are not the source of truth, because code
-that lives only in a notebook cannot be versioned, diffed, tested on push, or tied to a
-published number.
+The working copy also has notebooks that display results. They are not published here
+yet, and they are not the source of truth: code that lives only in a notebook cannot be
+versioned, diffed, tested on push, or tied to a published number.
 
 ## Running the tests
 
@@ -60,7 +61,7 @@ pip install -r requirements.txt pytest
 pytest -q
 ```
 
-Three of these tests exist because the code got it wrong in production:
+These tests exist because the code got it wrong in production:
 
 | Test | The bug it locks out |
 |---|---|
@@ -82,7 +83,7 @@ Three of these tests exist because the code got it wrong in production:
 5. Before a test runs, state the hypothesis, the most likely competing explanation,
    and what result would distinguish them. A test that cannot separate the two is
    not run until it can. Added 25 Oct 2026 after this was broken three times in one
-   day; see `AGENTS.md`.
+   day.
 
 ## Licence and attribution
 

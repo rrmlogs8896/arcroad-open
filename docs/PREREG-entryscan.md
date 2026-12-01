@@ -33,7 +33,7 @@ OpenStreetMap (Geofabrik extract, ODbL), clipped to the box 78.15 E to 78.52 E, 
 
 ## Method check (pass or fail, stated now)
 
-Benchmark: the entry to the societies near Isnapur X Road on NH-65, driven privately twice in November 2026
+Benchmark: a private entry on NH-65, driven twice in November 2026
 at about 3.4 km extra. The method passes if it reports an entry within 200 m of that point with an extra
 distance within 25 percent of 3.4 km (2.55 to 4.25 km). A failure is reported as a failure; the method is
 not tuned and re-run to pass.

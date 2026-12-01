@@ -17,8 +17,10 @@ def film_ids():
     return re.findall(r"\[\s*'([a-z]+)'", block)
 
 
-def test_six_films_listed():
-    assert len(film_ids()) == 6
+def test_five_films_listed():
+    """29 Nov 2026: the night film is held back until it is re-rendered without its drive date."""
+    assert len(film_ids()) == 5
+    assert "night" not in film_ids()
 
 
 def test_every_film_has_all_sizes_and_a_poster():

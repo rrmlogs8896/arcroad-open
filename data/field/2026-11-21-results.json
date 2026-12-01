@@ -28,7 +28,7 @@
   }
  ],
  "limitations": [
-  "Evening drive on a Saturday, recorded in several files. Fixes worse than 20 m were dropped before scoring.",
+  "Drive recorded in several files. Fixes worse than 20 m were dropped before scoring.",
   "S11 B to A is read by the loop rule (A and B are 35.1 m apart). The loop closes on the last fix of one file; the day's files are joined before scoring, as on every field day, and the next file confirms the car did not come closer. The turnaround was made at a public junction (driver's confirmation).",
   "A shortcut through a fuel station forecourt near S11 was also recorded. It is not a public road, so it is not scored; it is kept as a field observation."
  ],

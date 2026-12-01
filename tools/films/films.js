@@ -159,7 +159,7 @@
   }
 
   // =====================================================================
-  // FILM: night — the S12 detour after dark (our 2 Nov drive was at night)
+  // FILM: night — the S12 detour, drawn at night
   // =====================================================================
   function filmNight() {
     var scene = new T3.Scene(), R1 = rng(1102);
@@ -226,7 +226,7 @@
       same.forEach(function (q) { var z = q.z0 - q.v * t; q.g.position.set(-LANES[q.l], 0, z); q.g.rotation.y = 0; q.g.visible = z > z0 && z < z1; });
       opp.forEach(function (q) { var z = ((q.z0 + q.v * t - z0) % (z1 - z0)) + z0; q.g.position.set(LANES[q.l], 0, z); q.g.rotation.y = Math.PI; });
       var ah = at(r, s + 16); cam.position.set(p.x, 1.3, p.z); cam.lookAt(ah.x, 1.1, ah.z);
-      ov('eb', 'S12 · Hyderabad · driven after dark, 2 Nov 2026', sm((t - 0.7) / 0.8));
+      ov('eb', 'S12 · Hyderabad · drawn at night', sm((t - 0.7) / 0.8));
       ov('big', '1.95<small>km</small>', sm((t - 1.1) / 0.7));
       ov('sub', 'to cross <b>17 m</b>', sm((t - 1.5) / 0.7));
       fade(t, D); R.render(scene, cam);

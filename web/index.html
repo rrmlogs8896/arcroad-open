@@ -4,12 +4,12 @@
 <meta name="arcroad:build" content="ar-30efaeeace44">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>arcroad — what it costs to cross your own road</title>
-<meta name="description" content="What road layout costs the people who live beside it, from open data. All 10 driven directions matched, 7 under rules fixed before driving.">
+<title>Hyderabad U-turn detours: what it costs to cross your own road | arcroad</title>
+<meta name="description" content="How far Hyderabad residents drive to cross a divided road, from open data. All 10 driven directions matched, 7 under rules fixed before driving.">
 <link rel="canonical" href="https://arcroad.org/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="arcroad">
-<meta property="og:title" content="arcroad — what it costs to cross your own road">
+<meta property="og:title" content="Hyderabad U-turn detours: what it costs to cross your own road | arcroad">
 <meta property="og:description" content="Measuring what road geometry costs the people who live beside it, from open data, with every claim checkable. Drive results so far: all 10 driven directions matched the model, 7 of them under rules fixed before driving.">
 <meta property="og:url" content="https://arcroad.org/">
 <meta property="og:image" content="https://arcroad.org/og/home.jpg">
@@ -257,7 +257,7 @@ img,svg,canvas,video{max-width:100%}
     <a class="teaser" href="drive/3d/?dive=1" aria-label="Ride the S18 detour in 3D: 13 metres across, 1.58 kilometres to get there">
       <video class="on" muted playsinline preload="none" poster="drive/media/films/drive.jpg" aria-hidden="true"></video>
       <video muted playsinline preload="none" aria-hidden="true"></video>
-      <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="tz"><span class="cap"><b>13 m across. 1.58 km to get there.</b><small>3D illustration of our first drive at S18</small></span><span class="go">Dive into 3D →</span></span>
     </a>
     <button class="tp" type="button" aria-label="Pause the film" aria-pressed="false" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path class="ps" d="M5 3.5v9M11 3.5v9"/><path class="pl" d="M5.5 3.2v9.6L12.6 8z"/></svg></button>
@@ -266,10 +266,9 @@ img,svg,canvas,video{max-width:100%}
     (function () {
       var box = document.querySelector('.teaser'); if (!box) return;
       var V = box.querySelectorAll('video'), cap = box.querySelector('.cap'), dots = box.querySelectorAll('.dots i');
-      // Six films, all built from measured drives (tools/films/). Played in random order; nothing is stored.
+      // Five films (night film held back 29 Nov 2026: its picture showed a drive date), all built from measured drives (tools/films/). Played in random order; nothing is stored.
       var FILMS = [
         ['drive', '13 m across. 1.58 km to get there.', '3D illustration of our first drive at S18', 'drive/3d/?dive=1'],
-        ['night', '17 m across. 1.95 km.', 'Illustration of the drive at S12', 'drive/3d/?place=S12&dive=1'],
         ['orbit', 'From orbit to 13 metres.', '29 cities on the globe, down to one road in Hyderabad', 'globe/?spot=S18'],
         ['thread', '1,580 m to cross 13 m.', 'The S18 detour, traced from our drive', 'drive/3d/?dive=1'],
         ['blueprint', 'What could fix it.', 'Three options drawn on S18 · illustration, not a design', 'drive/3d/?fix=auto'],
@@ -633,7 +632,7 @@ img,svg,canvas,video{max-width:100%}
 
   var LIMS = [
     ["open", "s-open", "The open map under-records median openings and service roads, so absolute figures come out longer than the real drive. Ratios between areas hold; individual values do not."],
-    ["in progress", "s-prog", "Ground verification against routes people actually drive. First field day: 5 of 5 comparable directions at 3 places matched the model; one pass was rejected and five places could not be scored. A later night drive added S12 (matched, under a pairing rule changed after that drive; declared on the results page). Another night drive added S10 and S08 (both matched, under a loop rule written after that drive; declared on the results page). Repeat drives on other days are under way. Area figures remain model values until more places are driven."],
+    ["in progress", "s-prog", "Ground verification against routes people actually drive. First field day: 5 of 5 comparable directions at 3 places matched the model; one pass was rejected and five places could not be scored. A later drive added S12 (matched, under a pairing rule changed after that drive; declared on the results page). Another drive added S10 and S08 (both matched, under a loop rule written after that drive; declared on the results page). Repeat drives on other days are under way. Area figures remain model values until more places are driven."],
     ["open", "s-open", "Map lag. Openings in medians are built and closed faster than any map updates. Every figure is true for the map of its extract date, shown at the foot of this page. One driven crossing found a new opening the map did not yet have: there the real drive was a fraction of the modelled one."],
     ["corrected", "s-fix", "We assumed the third of points flagged as extreme were mostly bad data. They are not. Four in five are crossings under 25 m apart and the typical one needs 2.5 km of driving — the thing we set out to measure."],
     ["wrong", "s-fix", "We predicted the flagging was an artefact of the study area boundary. The data says otherwise: the points furthest from the boundary are the worst. The test could not answer its own question, and that is recorded rather than quietly dropped."],

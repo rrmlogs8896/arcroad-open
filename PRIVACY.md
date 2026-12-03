@@ -10,8 +10,8 @@ and developers.
 |---|---|---|---|
 | Road measurements (this repository) | No | Public, ODbL | Permanently |
 | Visit totals (daily page loads, country, device type) | No, aggregated by the host | Cloudflare | Host default |
-| Volunteer sign-ups: random device code, area typed, ways to help, time offered | No name, email, phone or IP kept with it | Private store | Until the person asks for deletion, or 12 months of inactivity |
-| Emails, reports and feedback | Yes (an email address, if the person sends one) | Private mailbox | Until resolved, then up to 12 months |
+| Volunteer sign-ups: random device code, area typed, ways to help, time offered | No name, email, phone or IP kept with it | Private store, and a private spreadsheet for follow-up | Until the person asks for deletion, or 12 months of inactivity |
+| Emails, reports and feedback | Yes (an email address, if the person sends one) | Private mailbox, and a private spreadsheet for follow-up | Until resolved, then up to 12 months |
 | Drive photos | Could include faces and plates | Raw photos private; only blurred photos published | Raw photos kept privately as evidence |
 
 Public pages set no cookies and use no advertising trackers, accounts or

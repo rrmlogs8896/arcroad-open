@@ -1,5 +1,7 @@
 """Fails if the public copy holds anything that must stay private."""
-import pathlib, re, subprocess
+import pathlib
+import re
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 BLOCKED_WORDS = re.compile(r"genpact|mythri|\bSTATE\.md\b", re.I)

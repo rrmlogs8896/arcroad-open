@@ -94,3 +94,18 @@ Two licences, because two different things live here. **Code is MIT** (`LICENSE`
 
 arcroad is an independent citizen project. It is not affiliated with GHMC, HMDA, NHAI, the
 Government of Telangana, or any political party.
+
+## Digital public good
+
+arcroad is built to meet the Digital Public Goods Standard.
+
+| What a reviewer needs | Where it is |
+|---|---|
+| Purpose and the SDGs it serves | This README; SDG 11.2, 3.6, 9.1 and 11.3 |
+| Open licences | `LICENSE` (MIT) and `DATA-LICENSE.md` (ODbL 1.0) |
+| Ownership | `GOVERNANCE.md` |
+| Platform independence | `PLATFORM.md` |
+| Documentation and data | `docs/`, `DATA.md` |
+| Privacy and law | `PRIVACY.md`, https://arcroad.org/privacy/ |
+| Content and conduct | `CONTENT-POLICY.md`, `CODE_OF_CONDUCT.md` |
+| Security | `SECURITY.md` |

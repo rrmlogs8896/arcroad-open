@@ -44,6 +44,7 @@ CITIES = {
     "pune": (73.600, 18.350, 74.100, 18.750),
     "kolkata": (88.150, 22.350, 88.600, 22.800),
     "ahmedabad": (72.400, 22.850, 72.800, 23.200),
+    "coimbatore": (76.700, 10.800, 77.200, 11.200),
     # --- State and UT capitals (added 28 Oct 2026). Boxes are approximate urban extents
     # around each capital, drawn from its centre; they are collection boxes, not boundaries.
     "amaravati": (80.300, 16.300, 80.750, 16.700),        # Andhra Pradesh (capital region, still being built)

@@ -47,6 +47,7 @@ CITIES = {
     # --- State and UT capitals (added 28 Oct 2026). Boxes are approximate urban extents
     # around each capital, drawn from its centre; they are collection boxes, not boundaries.
     "amaravati": (80.300, 16.300, 80.750, 16.700),        # Andhra Pradesh (capital region, still being built)
+    "vijayawada": (80.450, 16.350, 80.800, 16.700),       # Andhra Pradesh (second city, across the Krishna from Amaravati)
     "guwahati_dispur": (91.550, 26.000, 92.050, 26.300),  # Assam (Dispur lies within Guwahati)
     "patna": (84.950, 25.450, 85.350, 25.720),            # Bihar
     "raipur": (81.450, 21.050, 81.950, 21.400),           # Chhattisgarh (incl. Nava Raipur)

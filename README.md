@@ -85,6 +85,59 @@ These tests exist because the code got it wrong in production:
    not run until it can. Added 25 Oct 2026 after this was broken three times in one
    day.
 
+## Road Safety Hackathon 2027 (IIT Madras CoERS), Theme 02
+
+This section maps the repository to the eight README parts the hackathon asks for.
+
+**Live site:** https://arcroad.org
+
+### 1. Theme and problem
+Theme 02, protecting two-wheeler riders and pedestrians (safe crossings). On many Hyderabad corridors the median is closed for long stretches, so a rider who needs the other side of the road, sometimes only 13 m away, has to ride to the next U-turn and back: about 1.58 km in one place we measured. Long forced detours push riders into wrong-side riding and risky U-turns.
+
+### 2. Solution overview
+arcroad measures, for each place, the straight-across distance and the real distance a rider has to travel because of the closed median, checks the model against real drives under rules written down beforehand, and shows the result on a public, phone-friendly site with a cost calculator and a ranked list of where one opening, crossing or signal would save the most.
+
+### 3. How it works
+1. Find long closed stretches of median on divided roads from OpenStreetMap (`pipeline/`).
+2. Measure the legal detour against the straight line (`pipeline/metrics.py`).
+3. Cross-check with two open routing engines and with driven tracks, scored under pre-registered rules (`docs/PREREG-*.md`).
+4. Publish with an evidence label on every figure: driven, modelled, or not comparable (`docs/METHOD-evidence.md`).
+
+### 4. Setup and run
+```
+pip install -r requirements.txt pytest
+pytest -q
+```
+The site is static HTML in `web/`. Serve it locally with `python -m http.server -d web 8000` and open http://localhost:8000.
+
+### 5. Data and components, with costs
+| Item | Source | Licence | Cost |
+|---|---|---|---|
+| Road network | OpenStreetMap (Geofabrik extract) | ODbL | Free |
+| Buildings near gaps | Open Buildings v3 (direct download) | CC BY 4.0 | Free |
+| Routing cross-checks | OSRM and Valhalla (open source) | BSD / MIT | Free |
+| Hosting and night jobs | Static hosting plus a small container | n/a | Under Rs 500 a month |
+
+No hardware is needed.
+
+### 6. Results
+- 12 directions driven. All 10 that could be scored matched the model: 7 under rules written down before driving, 3 under a rule added later.
+- 2 driven directions had no model route to compare; they are reported as such, not counted as matches.
+- Across Hyderabad, a night run found 2,310 median gaps, 157 longer than 1 km.
+
+**Where it fails:**
+- The model is only as good as OpenStreetMap; a missing link looks like a long detour. Every undriven figure is labelled modelled.
+- It measures distance, not time, and says nothing about walking.
+- Building counts are grid estimates, not counts of homes.
+- 3 of the 10 matches rely on a rule added after the drives.
+
+### 7. Demo and pitch
+- Pitch deck and written idea: submitted with the entry on Unstop.
+- Demo: the live site at https://arcroad.org, starting with the field results at https://arcroad.org/field/
+
+### 8. Team
+Rohit Rao Madasu (solo): research, data, build and field drives.
+
 ## Licence and attribution
 
 Two licences, because two different things live here. **Code is MIT** (`LICENSE`).

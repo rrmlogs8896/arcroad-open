@@ -47,7 +47,7 @@ def build(res):
 {MARK}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>arcroad · Measure the loop before it opens · Cyberabad Moves 2026</title>
+<title>Hi-Tech City one-way loop study, Cyberabad | arcroad</title>
 <meta name="description" content="An open, pre-registered way to measure how much distance the proposed Hi-Tech City one-way loop adds, before it opens. Our Cyberabad Moves 2026 entry.">
 <link rel="canonical" href="https://arcroad.org/moves/">
 <meta property="og:type" content="website">
@@ -118,8 +118,8 @@ footer{{margin-top:56px;color:var(--mute);font-size:13px;border-top:1px solid va
 
 <h2>Today's roads: the baseline</h2>
 <p>Shortest legal driving route between the five loop points we could locate on OpenStreetMap, computed by arcroad's own code and checked against the public OSRM and Valhalla routers. These are modelled lengths, not yet driven.</p>
-<div class="wrap"><table>
-<thead><tr><th>Trip</th><th class="n">arcroad</th><th class="n">OSRM</th><th class="n">Valhalla</th><th class="c">Routers</th></tr></thead>
+<div class="wrap" role="region" tabindex="0" aria-label="Today&#x27;s roads: the baseline"><table>
+<thead><tr><th scope="col">Trip</th><th scope="col" class="n">arcroad</th><th scope="col" class="n">OSRM</th><th scope="col" class="n">Valhalla</th><th scope="col" class="c">Routers</th></tr></thead>
 <tbody>{rows_html(rows)}</tbody></table></div>
 <p class="note">"Differs" marks a trip where either public router is more than 10% from arcroad's figure. Those two trips are driven before their figures are used for anything. Points and their distance to the main road each was placed on: {gates}. My Home Bhooja could not be found on OpenStreetMap under that name and is left out rather than guessed. OpenStreetMap extract fetched {fetched}; code at commit {commit}.</p>
 

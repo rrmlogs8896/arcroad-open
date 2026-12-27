@@ -56,7 +56,7 @@ def block(slug: str, title: str) -> str:
 
 def apply(page: str, slug: str) -> str:
     m = re.search(r"<title>(.*?)</title>", page, re.S)
-    title = html.unescape(m.group(1)).replace("arcroad · ", "").strip() if m else "arcroad"
+    title = html.unescape(m.group(1)).replace("arcroad · ", "").replace(" | arcroad", "").strip() if m else "arcroad"
     page = BLOCK.sub("", page)
     i = page.rfind("<footer")
     if i < 0:

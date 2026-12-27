@@ -16,7 +16,6 @@
   function draw() {
     var day = extraKm / COST.kmpl[veh] * COST.petrol, d = COST.daysPerYear;
     $('t-rs').textContent = inr(day * d);
-    $('t-h').textContent = Math.round(minutes * d / 60).toLocaleString('en-IN');
     $('t-km').textContent = Math.round(extraKm * d).toLocaleString('en-IN');
     $('t-day').textContent = inr(day) + ' and ' + Math.round(minutes) + ' minutes';
   }

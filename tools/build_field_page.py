@@ -111,7 +111,12 @@ def render(day: dict) -> str:
     else:
         lead_main = (f"{n_match} of {n_graded} comparable directions matched the model;"
                      f" {n_strict} of them under the rules and tolerance fixed before the drive.")
-    li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)  # noqa: E731
+    n_nomodel = sum(r["verdict"] == "NO_MODEL" for r in day["passes"])
+    if n_nomodel:
+        lead_main += f" {n_nomodel} more had no model route to compare."
+    import re as _re
+    _lk = lambda s: _re.sub(r"(docs/PREREG-[a-z-]+\.md)", lambda m: f'<a href="https://github.com/rrmlogs8896/arcroad-open/blob/main/{m.group(1)}">{m.group(1)}</a>', s)  # noqa: E731
+    li = lambda xs: "".join(f"<li>{_lk(e(x))}</li>" for x in xs)  # noqa: E731
     eff = {}
     effp = os.path.join(ROOT, "data", "field", "effort.json")
     if os.path.exists(effp):
@@ -156,7 +161,8 @@ def render(day: dict) -> str:
                   + f'<p class="note">{e(eff["funding"])} {e(eff["method"])} Petrol at ₹{eff["petrol_inr_per_l"]} a litre ({e(eff["petrol_date"])}). Updated {e(short_date(eff["updated"]))} {eff["updated"][:4]}.</p>')
     hot = ""
     hp = os.path.join(ROOT, "data", "field", "hotspots.json")
-    if os.path.exists(hp):
+    # 16 Dec 2026: not published. Place names on one regular route break the privacy rule.
+    if False and os.path.exists(hp):
         with open(hp, encoding="utf-8") as fh:
             hj = json.load(fh)
         rows = "".join(
@@ -180,7 +186,7 @@ def render(day: dict) -> str:
 {MARK}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>arcroad · driven results, {e(day["day"])}</title>
+<title>Hyderabad U-turn detours, driven and checked | arcroad</title>
 <meta name="description" content="arcroad drove its modelled detours in Hyderabad. Every pass, matched or not, with the method and the limits.">
 <link rel="canonical" href="https://arcroad.org/field/">
 <meta property="og:type" content="website">
@@ -250,8 +256,8 @@ img,svg,canvas,video{{max-width:100%}}
 <p class="lead">{lead_main}{posthoc_note}</p>
 <div class="stats"><div><b>{len(places)}</b><span>places now driven by arcroad</span></div><div><b>{n_match}/{n_graded}</b><span>matched the model; {n_strict} of them under rules fixed before the drive</span></div><div><b>{len(rejected)}</b><span>passes rejected</span></div></div>
 <h2>Every pass</h2>
-<div class="wrap"><table>
-<thead><tr><th>Place</th><th>Date</th><th>Direction</th><th class="n">Straight across</th><th class="n">Model</th><th class="n">Driven</th><th class="n">Time</th><th>Verdict</th><th>Evidence level</th><th>Evidence kinds</th></tr></thead>
+<div class="wrap" role="region" tabindex="0" aria-label="Every pass"><table>
+<thead><tr><th scope="col">Place</th><th scope="col">Date</th><th scope="col">Direction</th><th scope="col" class="n">Straight across</th><th scope="col" class="n">Model</th><th scope="col" class="n">Driven</th><th scope="col" class="n">Time</th><th scope="col">Verdict</th><th scope="col">Evidence level</th><th scope="col">Evidence kinds</th></tr></thead>
 <tbody>{"".join(rows)}</tbody></table></div>
 <p class="note">Times include waits at signals and U-turn queues. <a href="../cost/">What would this cost you?</a></p>
 {photos}

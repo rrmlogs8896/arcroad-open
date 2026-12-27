@@ -119,7 +119,7 @@ for root, _, files in os.walk(WEB):
             if len(t) < 40 and not s["h"]:
                 continue
             secs.append({"h": s["h"][:140], "id": s["id"], "t": t})
-        title = " ".join(p.title.split()).replace("arcroad · ", "")
+        title = " ".join(p.title.split()).replace("arcroad · ", "").replace(" | arcroad", "")
         if secs:
             pages.append({"u": url, "title": title[:120], "s": secs[:40]})
 

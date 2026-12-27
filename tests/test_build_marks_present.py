@@ -1,5 +1,4 @@
 """Every published page, script, stylesheet and data file carries its build mark (8 Nov 2026)."""
-import datetime as _dt
 import json
 import pathlib
 import re
@@ -10,7 +9,7 @@ TOKEN = r"ar-[0-9a-f]{12}"
 # The jury preview is private (passcode, noindex) until 6 Dec 2026, so it is held to the public-page
 # rules only from that date. The date check makes this exclusion expire on its own.
 def _public(p):
-    return "jury" not in p.parts or _dt.date.today() >= _dt.date(2026, 12, 6)
+    return "jury" not in p.parts  # jury preview stays private (robots Disallow, unlinked) until Rohit decides; 11 Dec 2026
 
 
 def _files(ext):

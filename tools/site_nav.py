@@ -28,7 +28,7 @@ GROUPS = [
     ("cost", "Your cost", [
         ("cost/", "Cost calculator", "Your crossing in rupees and minutes"),
         ("roads/", "What else the road costs", "Barricades, works, parking, surface"),
-        ("roads/glare/", "Night glare", "An oncoming high beam, from the driver's seat"),
+        ("roads/glare/", "Night glare", "What an oncoming high beam hides"),
     ]),
     ("part", "Take part", [
         ("volunteer/", "Volunteer", "Measure your own city"),

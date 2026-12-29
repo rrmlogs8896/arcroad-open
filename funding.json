@@ -1,0 +1,116 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Rohit Rao Madasu",
+    "email": "hello@arcroad.org",
+    "phone": "",
+    "description": "I am an independent maintainer in Hyderabad, India. I built arcroad in my own time after wondering why reaching a place just across a divided road can take more than a kilometre of driving. I have a degree in computer science and engineering and about 14 years in customer service, operations and data analysis. I work on arcroad part time, alongside a job.",
+    "webpageUrl": {
+      "url": "https://github.com/rrmlogs8896/arcroad-open",
+      "wellKnown": "https://github.com/rrmlogs8896/arcroad-open/blob/main/.well-known/funding-manifest-urls"
+    }
+  },
+  "projects": [
+    {
+      "guid": "arcroad",
+      "name": "arcroad",
+      "description": "arcroad measures how far people must drive to reach a place just across a divided road, using OpenStreetMap and open routing tools. It began in Hyderabad.\n\nA place can be 13 metres away and still need about 1.58 km of driving to reach legally. Routing apps tell you the way. arcroad measures the detour itself, place by place, and publishes the method so anyone can check it.\n\nWhat works today: the code (MIT), the open data (ODbL), a public website, about 270 automated tests, and rules written down for its studies. I drove 12 directions to check the model. All 10 that could be scored matched, 7 under rules set before the drive and 3 under a rule added later. The other 2 had no route in the model to compare. Every place that has not been driven is labelled as modelled.\n\nLimits: it is only as good as the map, it measures distance and not time, and it says nothing about walking. It is a young project with one maintainer and few users so far. This funding is meant to change that, by making it easy for people in other Indian cities to run it, check it and improve OpenStreetMap along the way.",
+      "webpageUrl": {
+        "url": "https://arcroad.org",
+        "wellKnown": "https://arcroad.org/.well-known/funding-manifest-urls"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/rrmlogs8896/arcroad-open",
+        "wellKnown": "https://github.com/rrmlogs8896/arcroad-open/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": [
+        "spdx:MIT",
+        "spdx:ODbL-1.0"
+      ],
+      "tags": [
+        "maps",
+        "openstreetmap",
+        "geospatial",
+        "open-data",
+        "civic-tech",
+        "transportation",
+        "python"
+      ]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "bank-transfer",
+        "type": "bank",
+        "address": "",
+        "description": "Direct bank transfer to an Indian account in my name. Please email hello@arcroad.org for the details."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "1-city-kit",
+        "status": "active",
+        "name": "Months 1 to 3: a kit any city can run",
+        "description": "Maintainer time to turn the Hyderabad code into a kit for any Indian city: a simple install, a small sample dataset and a step by step guide. Milestone: two people outside the project each install it and finish the sample run using only the guide. Part 1 of a 12 month plan that adds up to Rs 3,00,000.",
+        "amount": 90000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      },
+      {
+        "guid": "2-second-city",
+        "status": "active",
+        "name": "Months 4 to 6: a second Indian city",
+        "description": "Run the kit on one more Indian city, chosen by a published check of how complete its OpenStreetMap roads are. Milestone: the map check, the open data and the list of places to verify are public, with every figure labelled as modelled.",
+        "amount": 75000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      },
+      {
+        "guid": "3-local-checks",
+        "status": "active",
+        "name": "Months 7 to 9: checks by local volunteers",
+        "description": "Travel and fuel costs for local volunteers, plus time to train them and review results. Milestone: at least 20 places in the second city checked on the ground under rules published first, with every result published, including the ones that do not match. Missing or wrong roads are fixed in OpenStreetMap.",
+        "amount": 75000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      },
+      {
+        "guid": "4-contributors",
+        "status": "active",
+        "name": "Months 10 to 12: more hands on the project",
+        "description": "Two online sessions for new contributors, clear starter tasks and better documentation. Milestone: at least three outside contributions merged, and a public note on what worked and what did not.",
+        "amount": 52000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      },
+      {
+        "guid": "5-running-costs",
+        "status": "active",
+        "name": "Hosting and running costs for 12 months",
+        "description": "Website hosting, storage, scheduled computing and the domain name, at up to Rs 500 a month for hosting plus about Rs 2,000 for a year of the domain name.",
+        "amount": 8000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": [
+          "bank-transfer"
+        ]
+      }
+    ]
+  }
+}

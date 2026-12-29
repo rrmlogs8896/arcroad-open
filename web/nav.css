@@ -23,6 +23,7 @@ button.sn-i::after{content:"";display:inline-block;width:5px;height:5px;margin-l
 .sn-pay:hover{background:var(--sn-acc);color:#0B0D10}
 .sn.inline{margin-bottom:28px}
 header .sn{margin-left:auto}
+@media (min-width:721px) and (max-width:1199px){.sn-p#sn-part{left:auto;right:0;transform:translateY(-4px)}.sn-g:hover>.sn-p#sn-part,.sn-g:focus-within>.sn-p#sn-part,.sn-g.open>.sn-p#sn-part{transform:none}}
 @media (max-width:720px){
   .sn,header .sn{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;max-width:100%;margin-left:0}
   .sn::-webkit-scrollbar{display:none}

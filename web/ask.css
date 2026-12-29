@@ -56,3 +56,12 @@
   .ak-fab.ak-away{transform:translateY(90px);opacity:0;pointer-events:none}
 }
 @media (prefers-reduced-motion:reduce){.ak-fab{transition:none}}
+/* "Updated, refresh" (29 Dec 2026): one quiet line in the corner opposite Ask arcroad */
+.ar-new{position:fixed;left:max(18px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:59;display:flex;align-items:center;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(11,13,16,.96);color:#E8EAED;transition:transform .25s ease,opacity .25s ease}
+.ar-new button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;font:500 14px/1 Inter,system-ui,-apple-system,sans-serif;cursor:pointer;border-radius:999px}
+.ar-new-go{padding:0 4px 0 16px}.ar-new .ar-new-x{color:#9AA0A6;font-size:18px}
+.ar-new button:hover{color:#E8A87C}.ar-new button:focus-visible{outline:2px solid #E8A87C;outline-offset:-3px}
+.ar-new-away{transform:translateY(90px);opacity:0;pointer-events:none}
+@media (max-width:520px){.ar-new{left:12px;bottom:12px}}
+@media (prefers-reduced-motion:reduce){.ar-new{transition:none}}
+@media print{.ar-new{display:none}}

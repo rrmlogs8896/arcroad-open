@@ -194,4 +194,51 @@
   })();
 
 })();
+/* Newest build (29 Dec 2026): when a visitor comes back to a tab left open, compare its build name with the live one.
+   The next page they open is always the newest, so this only offers a refresh; it never reloads by itself. It stays
+   quiet while someone is typing or has changed a form, on the calculator, in the 3D drive and in full screen.
+   One small file is read, with no cookie, no ID and nothing stored. */
+(function () {
+  "use strict";
+  var d = document, meta = d.querySelector('meta[name="arcroad:release"]'), mine = meta && meta.content;
+  if (!mine || !window.fetch || !window.AbortController) return;
+  var WAIT = 60000, last = Date.now(), asking = false, edited = false, bar = null, said = false;
+  d.addEventListener("input", function () { edited = true; }, true);
+  function busy() {
+    var a = d.activeElement;
+    return edited || /^\/(cost|drive\/3d)(\/|$)/.test(location.pathname) || !!(d.fullscreenElement || d.webkitFullscreenElement) ||
+      !!(a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) || !!d.querySelector(".ak-panel.show");
+  }
+  function close() { if (bar) { bar.remove(); bar = null; } }
+  function say() {
+    if (said || busy()) return;
+    said = true;
+    bar = d.createElement("div"); bar.className = "ar-new"; bar.setAttribute("role", "status");
+    var go = d.createElement("button"), x = d.createElement("button");
+    go.type = x.type = "button"; go.className = "ar-new-go"; x.className = "ar-new-x";
+    go.textContent = "Updated, refresh"; x.textContent = "\u00d7"; x.setAttribute("aria-label", "Dismiss");
+    go.addEventListener("click", function () { location.reload(); }); x.addEventListener("click", close);
+    bar.appendChild(go); bar.appendChild(x); d.body.appendChild(bar);
+    setTimeout(function leave() { if (bar && bar.matches(":hover,:focus-within")) setTimeout(leave, 4000); else close(); }, 12000);
+  }
+  function check() {
+    if (said || asking || d.visibilityState !== "visible" || navigator.onLine === false || Date.now() - last < WAIT) return;
+    asking = true; last = Date.now();
+    var stop = new AbortController(), t = setTimeout(function () { stop.abort(); }, 5000);
+    fetch("/version.json", { cache: "no-store", credentials: "omit", signal: stop.signal })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (v) { if (v && /^ar-[0-9a-f]{12}$/.test(v.release) && v.release !== mine) say(); })
+      .catch(function () {})
+      .then(function () { clearTimeout(t); asking = false; });
+  }
+  d.addEventListener("visibilitychange", check);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) check(); });
+  var y0 = window.scrollY || 0;
+  window.addEventListener("scroll", function () {
+    var y = window.scrollY || 0;
+    if (bar && Math.abs(y - y0) > 8) bar.classList.toggle("ar-new-away", y > y0 && y > 120);
+    if (Math.abs(y - y0) > 8) y0 = y;
+  }, { passive: true });
+  d.addEventListener("input", close, true);
+})();
 ;(globalThis.__ar=globalThis.__ar||[]).push("ar-17c4bccb827c");

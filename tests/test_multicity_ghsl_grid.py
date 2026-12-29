@@ -38,6 +38,7 @@ def test_calibrate_failure_hyderabad_is_r8_c26(mc):
         ("ahmedabad", [(7, 26)]),     # 22.85-23.20 N, 72.40-72.80 E
         ("mumbai_mmr", [(7, 26), (8, 26)]),  # box crosses the 19.0996 N tile edge
         ("chennai", [(8, 26), (8, 27)]),  # box crosses 80 E
+        ("indore", [(7, 26)]),       # 22.57-22.87 N, 75.66-76.06 E
     ],
 )
 def test_calibrate_failure_cities_map_without_network(mc, city, tiles):

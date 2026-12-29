@@ -44,6 +44,7 @@ CITIES = {
     "pune": (73.600, 18.350, 74.100, 18.750),
     "kolkata": (88.150, 22.350, 88.600, 22.800),
     "ahmedabad": (72.400, 22.850, 72.800, 23.200),
+    "indore": (75.660, 22.570, 76.060, 22.870),  # Madhya Pradesh (largest city in the state; capital is Bhopal, below)
     # --- State and UT capitals (added 28 Oct 2026). Boxes are approximate urban extents
     # around each capital, drawn from its centre; they are collection boxes, not boundaries.
     "amaravati": (80.300, 16.300, 80.750, 16.700),        # Andhra Pradesh (capital region, still being built)

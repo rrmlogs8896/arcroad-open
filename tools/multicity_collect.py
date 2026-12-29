@@ -44,6 +44,7 @@ CITIES = {
     "pune": (73.600, 18.350, 74.100, 18.750),
     "kolkata": (88.150, 22.350, 88.600, 22.800),
     "ahmedabad": (72.400, 22.850, 72.800, 23.200),
+    "nagpur": (78.850, 20.950, 79.350, 21.350),        # Maharashtra (second capital, Vidarbha)
     # --- State and UT capitals (added 28 Oct 2026). Boxes are approximate urban extents
     # around each capital, drawn from its centre; they are collection boxes, not boundaries.
     "amaravati": (80.300, 16.300, 80.750, 16.700),        # Andhra Pradesh (capital region, still being built)
